@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK COIN MD | Official Web Store</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Clean Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0d0d0d;
+            --inner-bg: #141414;
+            --border-color: #222222;
+            --text-main: #ffffff;
+            --text-sub: #888888;
+            --accent-btn: #ffffff;
+            --accent-text: #000000;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --inner-bg: #ebebeb;
+            --border-color: #dcdcdc;
+            --text-main: #000000;
+            --text-sub: #666666;
+            --accent-btn: #000000;
+            --accent-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        #loading-screen.fade-out {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .loading-bar-container {
+            width: 80%;
+            max-width: 280px;
+            height: 4px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #333333;
+        }
+
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: 0 0 12px #ffffff;
+            animation: fillProgress 1.6s ease-in-out forwards;
+        }
+
+        @keyframes fillProgress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* Live Counter Bar */
+        .live-bar {
+            width: 100%;
+            background: var(--inner-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .live-dot {
+            height: 8px;
+            width: 8px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #ffffff;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .theme-btn {
+            background: var(--inner-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 16px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .animate-card {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .box-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .inner-box {
+            background: var(--inner-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-dp-box {
+            width: 65px;
+            height: 65px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--text-main);
+            flex-shrink: 0;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title-bold {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stat-card {
+            background: var(--inner-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 4px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .stat-lbl {
+            font-size: 9px;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .box-btn {
+            width: 100%;
+            background: var(--accent-btn);
+            color: var(--accent-text);
+            font-weight: 800;
+            font-size: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 800;
+            border: none;
+            background: none;
+            cursor: pointer;
+            width: 33.33%;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-logo">BLACK COIN MD</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- Live Bar -->
+    <div class="live-bar">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="live-dot"></span>
+            <span id="lbl-live">LIVE USERS</span>
+        </div>
+        <span id="user-count">184 ACTIVE NOW</span>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="brand-title">BLACK COIN MD</div>
+        <div class="header-actions">
+            <button class="theme-btn" onclick="toggleLanguage()">
+                <i class="fa-solid fa-globe"></i> <span id="lang-btn-text">SI</span>
+            </button>
+            <button class="theme-btn" onclick="toggleTheme()">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- TAB 1: MAIN -->
+        <div id="home" class="tab-content active">
+            <div class="box-card animate-card">
+                <div class="inner-box">
+                    <div class="profile-dp-box">
+                        <i class="fa-solid fa-coins" style="font-size: 30px; color: var(--text-main);"></i>
+                    </div>
+                    <div>
+                        <div class="title-bold">BLACK COIN MD</div>
+                        <div class="subtitle" id="sub-store">Official WhatsApp Base Store</div>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-type-val">Official</div>
+                        <div class="stat-lbl" id="stat-type-lbl">Type</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-uptime-val">24/7 Active</div>
+                        <div class="stat-lbl" id="stat-uptime-lbl">Uptime</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">v3.0 Pro</div>
+                        <div class="stat-lbl" id="stat-ver-lbl">Version</div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/+94766398472?text=°𝑀𝑎𝐾𝑜🧸❤️‍ፁ" target="_blank" class="box-btn">
+                    <i class="fa-brands fa-whatsapp"></i> <span id="btn-chat">Chat On WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- TAB 2: BOTS -->
+        <div id="bots" class="tab-content">
+            <div class="box-card animate-card">
+                <div style="font-weight: 900; font-size: 13px; letter-spacing: 1px;" id="lbl-avail-bots">AVAILABLE BOTS</div>
+
+                <div class="inner-box">
+                    <i class="fa-solid fa-robot" style="font-size: 28px;"></i>
+                    <div style="flex-grow: 1;">
+                        <div class="title-bold" style="font-size: 15px;">BLACK COIN MD BOT</div>
+                        <div class="subtitle" id="sub-bot1">Multi-Device Automation Bot</div>
+                    </div>
+                </div>
+                <a href="https://whatsapp.com/channel/0029Vb8QLhUHVvTjalO5Zu14" target="_blank" class="box-btn" style="padding: 10px;">
+                    <i class="fa-solid fa-key"></i> <span id="btn-pair">Get Pair Code</span>
+                </a>
+
+                <div class="inner-box" style="margin-top: 8px;">
+                    <i class="fa-solid fa-shield-halved" style="font-size: 28px;"></i>
+                    <div style="flex-grow: 1;">
+                        <div class="title-bold" style="font-size: 15px;">DARK TECH ZONE BOT</div>
+                        <div class="subtitle" id="sub-bot2">Group Protection & Anti-Spam</div>
+                    </div>
+                </div>
+                <a href="https://whatsapp.com/channel/0029Vb8QLhUHVvTjalO5Zu14" target="_blank" class="box-btn" style="padding: 10px;">
+                    <i class="fa-solid fa-rocket"></i> <span id="btn-deploy">Deploy Bot</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- TAB 3: INFO -->
+        <div id="info" class="tab-content">
+            <div class="box-card animate-card">
+                <div class="inner-box">
+                    <i class="fa-solid fa-user-gear" style="font-size: 30px;"></i>
+                    <div>
+                        <div class="title-bold">MAKO XD</div>
+                        <div class="subtitle" style="margin-top: 2px;">DARK TECH ZONE 3K</div>
+                    </div>
+                </div>
+
+                <div class="inner-box" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+                    <div class="subtitle" id="lbl-dev-contact">DEVELOPER CONTACT</div>
+                    <div class="title-bold" style="font-size: 16px;">+94 76 639 8472</div>
+                    <div class="subtitle">Podi Mako / MAKO XD</div>
+                </div>
+
+                <a href="https://wa.me/+94766398472" target="_blank" class="box-btn">
+                    <i class="fa-solid fa-address-card"></i> <span id="btn-contact-owner">Contact Owner</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span id="nav-main">MAIN</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('bots', this)">
+            <i class="fa-solid fa-robot"></i>
+            <span id="nav-bots">BOTS</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('info', this)">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="nav-info">INFO</span>
+        </button>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+
+        const translations = {
+            en: {
+                live: "LIVE USERS",
+                activeNow: "ACTIVE NOW",
+                subStore: "Official WhatsApp Base Store",
+                statTypeVal: "Official",
+                statTypeLbl: "Type",
+                statUptimeVal: "24/7 Active",
+                statUptimeLbl: "Uptime",
+                statVerLbl: "Version",
+                btnChat: "Chat On WhatsApp",
+                lblAvailBots: "AVAILABLE BOTS",
+                subBot1: "Multi-Device Automation Bot",
+                btnPair: "Get Pair Code",
+                subBot2: "Group Protection & Anti-Spam",
+                btnDeploy: "Deploy Bot",
+                lblDevContact: "DEVELOPER CONTACT",
+                btnContactOwner: "Contact Owner",
+                navMain: "MAIN",
+                navBots: "BOTS",
+                navInfo: "INFO"
+            },
+            si: {
+                live: "සක්‍රීය පරිශීලකයින්",
+                activeNow: "දැන් සක්‍රීයයි",
+                subStore: "නිල WhatsApp වෙබ් අඩවිය",
+                statTypeVal: "නිල සේවාව",
+                statTypeLbl: "වර්ගය",
+                statUptimeVal: "පැය 24ම සක්‍රීයයි",
+                statUptimeLbl: "තත්ත්වය",
+                statVerLbl: "ආකෘතිය",
+                btnChat: "WhatsApp හරහා සම්බන්ධ වන්න",
+                lblAvailBots: "ලබාගත හැකි Bot සේවාවන්",
+                subBot1: "බහු-උපාංග ස්වයංක්‍රීය Bot",
+                btnPair: "Pair Code එක ගන්න",
+                subBot2: "Group ආරක්ෂණ Bot සේවාව",
+                btnDeploy: "Bot එක සක්‍රීය කරන්න",
+                lblDevContact: "නිර්මාණකරුගේ විස්තර",
+                btnContactOwner: "Owner අමතන්න",
+                navMain: "ප්‍රධාන",
+                navBots: "BOTS",
+                navInfo: "විස්තර"
+            }
+        };
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                loader.classList.add('fade-out');
+            }, 1600);
+        });
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'si' : 'en';
+            document.getElementById('lang-btn-text').innerText = currentLang === 'en' ? 'SI' : 'EN';
+            
+            const t = translations[currentLang];
+
+            document.getElementById('lbl-live').innerText = t.live;
+            document.getElementById('sub-store').innerText = t.subStore;
+            document.getElementById('stat-type-val').innerText = t.statTypeVal;
+            document.getElementById('stat-type-lbl').innerText = t.statTypeLbl;
+            document.getElementById('stat-uptime-val').innerText = t.statUptimeVal;
+            document.getElementById('stat-uptime-lbl').innerText = t.statUptimeLbl;
+            document.getElementById('stat-ver-lbl').innerText = t.statVerLbl;
+            document.getElementById('btn-chat').innerText = t.btnChat;
+            document.getElementById('lbl-avail-bots').innerText = t.lblAvailBots;
+            document.getElementById('sub-bot1').innerText = t.subBot1;
+            document.getElementById('btn-pair').innerText = t.btnPair;
+            document.getElementById('sub-bot2').innerText = t.subBot2;
+            document.getElementById('btn-deploy').innerText = t.btnDeploy;
+            document.getElementById('lbl-dev-contact').innerText = t.lblDevContact;
+            document.getElementById('btn-contact-owner').innerText = t.btnContactOwner;
+            document.getElementById('nav-main').innerText = t.navMain;
+            document.getElementById('nav-bots').innerText = t.navBots;
+            document.getElementById('nav-info').innerText = t.navInfo;
+        }
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            
+            const targetTab = document.getElementById(tabId);
+            targetTab.classList.add('active');
+            element.classList.add('active');
+
+            const card = targetTab.querySelector('.box-card');
+            if (card) {
+                card.classList.remove('animate-card');
+                void card.offsetWidth;
+                card.classList.add('animate-card');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        setInterval(() => {
+            const count = Math.floor(Math.random() * (210 - 130 + 1)) + 130;
+            const text = currentLang === 'en' ? 'ACTIVE NOW' : 'දැන් සක්‍රීයයි';
+            document.getElementById('user-count').innerText = `${count} ${text}`;
+        }, 3500);
+    </script>
+</body>
+</html>
